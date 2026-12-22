@@ -32,6 +32,10 @@ def check_network_connectivity():
 
 def check_system_health():
 
+    print("Network Status:", network_status)
+
+if network_latency is not None:
+    print("Network Latency:", network_latency, "ms")
     print("=" * 45)
     print("         IT SYSTEM HEALTH MONITOR")
     print("=" * 45)
