@@ -7,6 +7,29 @@ import os
 from datetime import datetime
 
 
+def check_network_connectivity():
+
+    try:
+        start_time = datetime.now()
+
+        # Attempt to connect to Cloudflare over HTTPS port 443
+        connection = socket.create_connection(
+            ("1.1.1.1", 443),
+            timeout=3
+        )
+
+        connection.close()
+
+        end_time = datetime.now()
+
+        latency = (end_time - start_time).total_seconds() * 1000
+
+        return "Connected", round(latency, 2)
+
+    except OSError:
+        return "Unavailable", None
+
+
 def check_system_health():
 
     print("=" * 45)
@@ -33,13 +56,19 @@ def check_system_health():
     # Disk monitoring
     disk = psutil.disk_usage("/")
 
+    # Network monitoring
+    network_status, network_latency = check_network_connectivity()
+    
     print("\nSYSTEM PERFORMANCE")
     print(f"CPU Usage: {cpu}%")
     print(f"RAM Usage: {memory.percent}%")
     print(f"RAM Available: {memory.available / (1024**3):.2f} GB")
     print(f"Disk Usage: {disk.percent}%")
     print(f"Free Disk Space: {disk.free / (1024**3):.2f} GB")
+    print("Network Status:", network_status)
 
+    if network_latency is not None:
+        print("Network Latency:", network_latency, "ms")
     # Health checks
     print("\nHEALTH REPORT")
 
@@ -74,6 +103,8 @@ def check_system_health():
                 "CPU Status",
                 "RAM Status",
                 "Disk Status"
+                "Network Status",
+                "Network Latency (ms)"
             ])
 
         writer.writerow([
@@ -88,6 +119,8 @@ def check_system_health():
             cpu_status,
             ram_status,
             disk_status
+            network_status,
+            network_latency
         ])
 
     print("\nReport generated:", timestamp)
