@@ -54,7 +54,8 @@ def check_system_health():
     memory = psutil.virtual_memory()
 
     # Disk monitoring
-    disk = psutil.disk_usage("/")
+    disk_path = os.path.abspath(os.sep)
+    disk = psutil.disk_usage(disk_path)
 
     # Network monitoring
     network_status, network_latency = check_network_connectivity()
