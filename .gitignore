@@ -225,4 +225,3 @@ health_reports.csv
 
 # Ignore personal system health reports
 health_reports.csv
-Add health reports to gitignore
